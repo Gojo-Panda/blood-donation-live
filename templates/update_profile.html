@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block title %}Update Health Profile - LifeDrops{% endblock %}
+
+{% block content %}
+<div class="form-container" style="max-width: 800px; margin: 2rem auto; padding: 2.5rem; background: #fff; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-top: 4px solid var(--primary-red);">
+    <div class="form-header" style="text-align: center; margin-bottom: 2rem;">
+        <h2><i class="fa-solid fa-notes-medical" style="color: var(--primary-red);"></i> Update Health Profile</h2>
+        <p style="color: var(--text-light)">Keep your donor information accurate and up-to-date</p>
+    </div>
+    
+    <form method="POST" action="{{ url_for('update_profile') }}" class="auth-form form-grid">
+        
+        <div class="form-section full-width">
+            <h3><i class="fa-solid fa-address-card"></i> Basic Health Info</h3>
+        </div>
+
+        <div class="form-group">
+            <label for="age">Current Age</label>
+            <input type="number" id="age" name="age" min="18" max="65" value="{{ user.age if user.age else '' }}" required>
+        </div>
+
+        <div class="form-group">
+            <label for="blood_group">Blood Group</label>
+            <select id="blood_group" name="blood_group" required>
+                <option value="A+" {% if user.blood_group == 'A+' %}selected{% endif %}>A+</option>
+                <option value="A-" {% if user.blood_group == 'A-' %}selected{% endif %}>A-</option>
+                <option value="B+" {% if user.blood_group == 'B+' %}selected{% endif %}>B+</option>
+                <option value="B-" {% if user.blood_group == 'B-' %}selected{% endif %}>B-</option>
+                <option value="AB+" {% if user.blood_group == 'AB+' %}selected{% endif %}>AB+</option>
+                <option value="AB-" {% if user.blood_group == 'AB-' %}selected{% endif %}>AB-</option>
+                <option value="O+" {% if user.blood_group == 'O+' %}selected{% endif %}>O+</option>
+                <option value="O-" {% if user.blood_group == 'O-' %}selected{% endif %}>O-</option>
+                <option value="Unknown" {% if user.blood_group == 'Unknown' %}selected{% endif %}>I don't know</option>
+            </select>
+        </div>
+
+        <div class="form-section full-width" style="margin-top: 1rem;">
+            <h3><i class="fa-solid fa-location-dot"></i> Contact & Location</h3>
+        </div>
+
+        <div class="form-group full-width">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" value="{{ user.phone if user.phone else '' }}" required>
+        </div>
+
+        <div class="form-group full-width">
+            <label for="address">Full Address</label>
+            <textarea id="address" name="address" rows="2" required>{{ user.address if user.address else '' }}</textarea>
+        </div>
+
+        <div class="form-section full-width" style="margin-top: 1rem;">
+            <h3><i class="fa-solid fa-calendar-check"></i> Donation Preferences</h3>
+        </div>
+
+        <div class="form-group">
+            <label for="last_donation_date">Date of Last Donation</label>
+            <input type="date" id="last_donation_date" name="last_donation_date" value="{{ user.last_donation_date if user.last_donation_date else '' }}">
+        </div>
+
+        <div class="form-group">
+            <label for="preferred_slot">Preferred Donation Time</label>
+            <select id="preferred_slot" name="preferred_slot" required>
+                <option value="Morning (9 AM - 12 PM)" {% if user.preferred_slot == 'Morning (9 AM - 12 PM)' %}selected{% endif %}>Morning (9 AM - 12 PM)</option>
+                <option value="Afternoon (12 PM - 3 PM)" {% if user.preferred_slot == 'Afternoon (12 PM - 3 PM)' %}selected{% endif %}>Afternoon (12 PM - 3 PM)</option>
+                <option value="Evening (3 PM - 6 PM)" {% if user.preferred_slot == 'Evening (3 PM - 6 PM)' %}selected{% endif %}>Evening (3 PM - 6 PM)</option>
+            </select>
+        </div>
+
+        <div class="form-group full-width" style="margin-top: 1rem; display: flex; gap: 1rem;">
+            <button type="submit" class="btn btn-primary" style="flex: 2; padding: 1rem; font-size: 1.1rem;"><i class="fa-solid fa-floppy-disk"></i> Save Profile Updates</button>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-outline" style="flex: 1; padding: 1rem; text-align: center; line-height: 1.5;"><i class="fa-solid fa-xmark"></i> Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

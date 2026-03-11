@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+
+{% block title %}Register - LifeDrops{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-header">
+        <h2>Become a Donor</h2>
+        <p style="color: var(--text-light)">Join us in saving lives</p>
+    </div>
+    <form method="POST" class="auth-form form-grid">
+            
+            <div class="form-section full-width">
+                <h3><i class="fa-solid fa-user"></i> Personal Information</h3>
+            </div>
+            
+            <div class="form-group">
+                <label for="first_name">First Name *</label>
+                <input type="text" id="first_name" name="first_name" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="last_name">Last Name *</label>
+                <input type="text" id="last_name" name="last_name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="age">Age *</label>
+                <input type="number" id="age" name="age" min="18" max="65" required placeholder="18-65">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password *</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+
+
+            <div class="form-section full-width" style="margin-top: 1rem;">
+                <h3><i class="fa-solid fa-address-book"></i> Contact Details</h3>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number *</label>
+                <input type="tel" id="phone" name="phone" required placeholder="e.g. 555-0199">
+            </div>
+
+            <div class="form-group full-width">
+                <label for="address">Full Address *</label>
+                <textarea id="address" name="address" rows="2" required placeholder="Enter your residential address"></textarea>
+            </div>
+
+
+            <div class="form-section full-width" style="margin-top: 1rem;">
+                <h3><i class="fa-solid fa-droplet"></i> Donation Profile</h3>
+            </div>
+
+            <div class="form-group">
+                <label for="blood_group">Blood Group *</label>
+                <select id="blood_group" name="blood_group" required>
+                    <option value="" disabled selected>Select Group</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                    <option value="Unknown">I don't know</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="last_donation_date">Last Donation Date</label>
+                <input type="date" id="last_donation_date" name="last_donation_date">
+                <small>Leave blank if never donated before</small>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="preferred_slot">Preferred Donation Time *</label>
+                <select id="preferred_slot" name="preferred_slot" required>
+                    <option value="" disabled selected>Select a time slot</option>
+                    <option value="Morning (9 AM - 12 PM)">Morning (9 AM - 12 PM)</option>
+                    <option value="Afternoon (12 PM - 3 PM)">Afternoon (12 PM - 3 PM)</option>
+                    <option value="Evening (3 PM - 6 PM)">Evening (3 PM - 6 PM)</option>
+                </select>
+            </div>
+
+
+            <div class="form-section full-width" style="margin-top: 1rem;">
+                <h3><i class="fa-solid fa-file-medical"></i> Health & Consent</h3>
+            </div>
+
+            <div class="form-group full-width checkbox-group-container">
+                <label class="checkbox-label">
+                    <input type="checkbox" name="first_time_donor">
+                    <span>I am a first-time blood donor.</span>
+                </label>
+
+                <label class="checkbox-label">
+                    <input type="checkbox" name="recent_medication">
+                    <span>I have taken antibiotics or other heavy medication in the last 7 days.</span>
+                </label>
+
+                <label class="checkbox-label">
+                    <input type="checkbox" name="recent_tattoos">
+                    <span>I have received a tattoo or body piercing in the last 6 months.</span>
+                </label>
+            </div>
+
+            <div class="form-group full-width legal-consent-box">
+                <h4>Mandatory Legal Consent</h4>
+                <label class="checkbox-label consent-label">
+                    <input type="checkbox" name="legal_consent" required>
+                    <span>
+                        <strong>I understand and agree:</strong><br><br>
+                        1. I am voluntarily donating blood and understand the standard medical risks involved (including lightheadedness, bruising, or fainting).<br>
+                        2. My donated blood will be strictly tested for infectious diseases including, but not limited to, <strong>HIV, AIDS, Syphilis, Hepatitis B, and Hepatitis C</strong>.<br>
+                        3. If my blood tests positive for any transmissible disease, it will be discarded, and I will be confidentially notified according to state health regulations.<br>
+                        4. All information provided is true and accurate to the best of my knowledge.
+                    </span>
+                </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary full-width" style="margin-top: 1rem; padding: 1rem; font-size: 1.1rem;"><i class="fa-solid fa-heart-circle-check"></i> Register & Pledge to Donate</button>
+        </form>
+    <div class="form-footer">
+        Already registered? <a href="{{ url_for('login') }}">Log in here</a>
+    </div>
+</div>
+{% endblock %}

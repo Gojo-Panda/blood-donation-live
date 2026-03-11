@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - LifeDrops{% endblock %}
+
+{% block content %}
+<div class="dashboard-header">
+    <h2>Welcome back, {{ user.first_name }}! <i class="fa-solid fa-hand-holding-heart" style="color: var(--primary-red);"></i></h2>
+    <p>We're so glad you're here. Your commitment to saving lives is inspiring.</p>
+</div>
+
+<div class="dashboard-grid">
+    <div class="dashboard-card user-profile">
+        <h3><i class="fa-regular fa-id-card"></i> Your Donor Profile</h3>
+        <div class="profile-details">
+            <div class="detail-item">
+                <span class="detail-label">Name</span>
+                <span class="detail-value">{{ user.first_name }} {{ user.last_name }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Blood Group</span>
+                <span class="detail-value blood-badge">{{ user.blood_group }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Email</span>
+                <span class="detail-value">{{ user.email }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Age</span>
+                <span class="detail-value">{{ user.age if user.age else 'Not specified' }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Phone</span>
+                <span class="detail-value">{{ user.phone if user.phone else 'Not specified' }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Address</span>
+                <span class="detail-value">{{ user.address if user.address else 'Not specified' }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Preferred Slot</span>
+                <span class="detail-value">{{ user.preferred_slot if user.preferred_slot else 'Not specified' }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Last Donation</span>
+                <span class="detail-value">
+                    {% if user.last_donation_date %}
+                        {{ user.last_donation_date }}
+                    {% else %}
+                        No prior donations recorded.
+                    {% endif %}
+                </span>
+            </div>
+        </div>
+        <a href="{{ url_for('update_profile') }}" class="btn btn-primary" style="margin-top: 1.5rem; width: 100%; display: block; text-align: center; box-sizing: border-box;"><i class="fa-solid fa-pen-to-square"></i> Update Health Info</a>
+    </div>
+
+    <div class="dashboard-card next-steps">
+        <h3><i class="fa-solid fa-stethoscope"></i> Donor Status & Next Steps</h3>
+        {% if user.last_donation_date %}
+            <div class="status-box eligibility-wait">
+                <i class="fa-regular fa-clock fa-2x"></i>
+                <p>Based on your last donation, you might need to wait a few more weeks before donating again. Rest up and eat healthy!</p>
+            </div>
+        {% else %}
+            <div class="status-box eligibility-ready">
+                <i class="fa-solid fa-check-circle fa-2x"></i>
+                <p>You are ready to save a life! Please check our upcoming camps on the home page and walk in.</p>
+            </div>
+        {% endif %}
+        
+        <div class="hero-image" style="margin-top: 2rem; text-align: center;">
+            <img src="{{ url_for('static', filename='images/indian_donor.png') }}" alt="Indian Blood Donor" style="max-width: 100%; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1);">
+        </div>
+    </div>
+</div>
+
+<div class="dashboard-grid" style="margin-top: 2rem;">
+    <div class="dashboard-card" style="background: linear-gradient(135deg, #fff1f2, #ffe4e6); border: 1px solid #fda4af;">
+        <h3 style="color: var(--primary-red);"><i class="fa-solid fa-droplet" style="color: var(--primary-red);"></i> Your Potential Impact</h3>
+        <p style="margin-bottom: 1rem; color: var(--text-dark);">As a donor with blood group <strong>{{ user.blood_group }}</strong>, your donation has specific, powerful impacts:</p>
+        <ul style="list-style: none; padding-left: 0; line-height: 1.8;">
+            {% if 'O' in user.blood_group and '-' in user.blood_group %}
+            <li><i class="fa-solid fa-check text-success"></i> You are a <strong>Universal Donor</strong>! Your red blood cells can be given to anyone.</li>
+            <li><i class="fa-solid fa-check text-success"></i> Your blood is critical for emergency trauma cases when there is no time to test a patient's blood type.</li>
+            {% elif 'AB' in user.blood_group and '+' in user.blood_group %}
+            <li><i class="fa-solid fa-check text-success"></i> You are a <strong>Universal Plasma Donor</strong>. Your plasma can be given to patients of any blood type.</li>
+            <li><i class="fa-solid fa-check text-success"></i> Your donation is crucial for burn victims and patients with severe infections.</li>
+            {% else %}
+            <li><i class="fa-solid fa-check text-success"></i> Your blood type is in constant demand for regular transfusions and surgeries.</li>
+            <li><i class="fa-solid fa-check text-success"></i> Just one pint of your blood can separate into red cells, plasma, and platelets, saving up to 3 lives.</li>
+            {% endif %}
+        </ul>
+    </div>
+
+    <div class="dashboard-card">
+        <h3><i class="fa-solid fa-heart-circle-bolt" style="color: var(--primary-red);"></i> Did You Know? Health Benefits</h3>
+        <p style="margin-bottom: 1rem;">Donating blood isn't just good for the recipient—it has astonishing health benefits for the donor too!</p>
+        <ul style="list-style: none; padding-left: 0; line-height: 1.8;">
+            <li><i class="fa-solid fa-heart-pulse"></i> <strong>Heart Health:</strong> Regular blood donation helps lower iron levels in the blood, which can significantly reduce the risk of heart attacks.</li>
+            <li><i class="fa-solid fa-arrows-rotate"></i> <strong>Cell Renewal:</strong> After donating, your body immediately begins replacing the lost red blood cells, stimulating new cell production and keeping your vascular system active.</li>
+            <li><i class="fa-solid fa-shield-virus"></i> <strong>Free Health Screening:</strong> Every donation includes a mini-physical, checking your pulse, blood pressure, body temperature, and hemoglobin levels.</li>
+        </ul>
+    </div>
+</div>
+
+<section class="quotes-section" style="margin-top: 3rem; border-radius: 12px; margin-bottom: 2rem;">
+    <blockquote>"The blood you donate gives someone another chance at life. One day that someone may be a close relative, a friend, a loved one—or even you."</blockquote>
+</section>
+{% endblock %}
